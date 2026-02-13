@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis Law Partners | Strategic Legal Advisory</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. LUXURY VARIABLES --- */
+        :root {
+            --bg-deep: #050a14; /* Darker, richer navy */
+            --bg-card: #0a1525;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --gold: #d4af37; /* Metallic Gold */
+            --gold-dim: #8a7035;
+            --white: #ffffff;
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Manrope', sans-serif;
+            
+            --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+
+        /* --- 2. GLOBAL RESET & UTILITIES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; /* Hide default cursor for custom one */ }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            font-feature-settings: "kern", "liga";
+        }
+
+        /* Paper Texture Overlay for that "Premium Stationery" feel */
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* --- 3. CUSTOM CURSOR --- */
+        .cursor-dot, .cursor-circle {
+            position: fixed;
+            top: 0; left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot { width: 6px; height: 6px; background: var(--gold); }
+        .cursor-circle {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+        /* Hover State for Cursor */
+        body.hovering .cursor-circle {
+            width: 60px; height: 60px;
+            background-color: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold);
+        }
+
+        /* --- 4. TYPOGRAPHY --- */
+        h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; }
+        
+        .gold-text { color: var(--gold); }
+        .subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* --- 5. DISCLAIMER GATE (Bar Council) --- */
+        #gate {
+            position: fixed; inset: 0;
+            background: var(--bg-deep);
+            z-index: 1000;
+            display: flex; justify-content: center; align-items: center;
+            padding: 2rem;
+            transition: opacity 1s var(--ease-out), visibility 1s;
+        }
+        .gate-content {
+            max-width: 600px;
+            border-left: 1px solid var(--gold);
+            padding-left: 2rem;
+        }
+        .gate-btn {
+            margin-top: 2rem;
+            background: transparent;
+            border: 1px solid var(--text-secondary);
+            color: var(--text-primary);
+            padding: 1rem 3rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: all 0.5s var(--ease-out);
+        }
+        .gate-btn:hover {
+            border-color: var(--gold);
+            color: var(--bg-deep);
+            background: var(--gold);
+        }
+
+        /* --- 6. NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            padding: 2rem 3rem;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(5,10,20,0.95), rgba(5,10,20,0));
+            transition: padding 0.5s;
+        }
+        nav.scrolled { padding: 1rem 3rem; background: rgba(5,10,20,0.95); backdrop-filter: blur(10px); }
+        
+        .logo { font-family: var(--font-serif); font-size: 1.5rem; letter-spacing: -0.02em; color: var(--white); text-decoration: none; }
+        .logo span { color: var(--gold); }
+        
+        .nav-links { list-style: none; display: flex; gap: 3rem; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-secondary);
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0%; height: 1px;
+            background: var(--gold); transition: width 0.3s var(--ease-out);
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* --- 7. HERO SECTION --- */
+        header {
+            height: 100vh;
+            display: flex; align-items: center;
+            padding: 0 10%;
+            position: relative;
+        }
+        .hero-bg-anim {
+            position: absolute; right: 0; top: 0; width: 50vw; height: 100%;
+            background: radial-gradient(circle at 70% 50%, #0f1c30 0%, transparent 60%);
+            opacity: 0.5;
+            z-index: -1;
+        }
+        .hero-text h1 {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- 8. SECTIONS GENERAL --- */
+        section { padding: 8rem 10%; }
+        
+        /* --- 9. PARTNERS (Dynamic Cards) --- */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+        .partner-card {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            transition: transform 0.5s var(--ease-out);
+        }
+        .partner-card:hover { transform: translateY(-10px); }
+        .partner-card h3 { font-size: 2rem; margin-bottom: 0.5rem; color: var(--white); }
+        .partner-card .role { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.5rem; display: block; }
+        .partner-card p { font-weight: 300; line-height: 1.8; color: var(--text-secondary); }
+
+        /* --- 10. FOOTER (House of Lords Style) --- */
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 6rem 10% 2rem;
+            background: #020408;
+        }
+        .address-box {
+            border-left: 2px solid var(--gold);
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+        }
+        .address-line { display: block; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 300; }
+        .address-highlight { color: var(--white); font-weight: 400; }
+
+        /* --- 11. ANIMATIONS --- */
+        .reveal-text { opacity: 0; transform: translateY(30px); transition: all 1s var(--ease-out); }
+        .reveal-text.active { opacity: 1; transform: translateY(0); }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav { padding: 1.5rem; }
+            .nav-links { display: none; }
+            header, section { padding: 6rem 1.5rem; }
+            .cursor-dot, .cursor-circle { display: none; } /* Disable custom cursor on touch */
+            * { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay"></div>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-circle"></div>
+
+    <div id="gate">
+        <div class="gate-content">
+            <span class="subtitle">Bar Council Compliance</span>
+            <h1>Disclaimer</h1>
+            <p style="color: var(--text-secondary); margin: 2rem 0; font-size: 0.9rem; line-height: 1.8;">
+                By entering this website, you acknowledge that there has been no solicitation, invitation, or inducement of any sort whatsoever from Genesis Law Partners or any of its members to create an attorney-client relationship through this URL.
+            </p>
+            <button class="gate-btn interactable" onclick="enterSite()">Enter Website</button>
+        </div>
+    </div>
+
+    <div id="site-wrapper">
+        
+        <nav>
+            <a href="#" class="logo interactable">GENESIS<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#about" class="interactable">Philosophy</a></li>
+                <li><a href="#partners" class="interactable">Partners</a></li>
+                <li><a href="#practices" class="interactable">Expertise</a></li>
+                <li><a href="#contact" class="interactable">Contact</a></li>
+            </ul>
+        </nav>
+
+        <header>
+            <div class="hero-bg-anim"></div>
+            <div class="hero-text">
+                <span class="subtitle reveal-text">The House of Lords Standard</span>
+                <h1 class="reveal-text" style="transition-delay: 0.1s;">
+                    Legal strategy for<br>
+                    <span style="font-style: italic; font-family: var(--font-serif); color: var(--gold);">the visionary elite.</span>
+                </h1>
+                <p class="reveal-text" style="transition-delay: 0.2s; color: var(--text-secondary); max-width: 500px; margin-top: 2rem; font-size: 1.1rem;">
+                    Bengaluru's premier strategic advisory firm. We combine intellectual rigour with commercial acuity.
+                </p>
+            </div>
+        </header>
+
+        <section id="about">
+            <div class="reveal-text">
+                <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">The Genesis Philosophy</h2>
+                <div style="width: 50px; height: 1px; background: var(--gold); margin-bottom: 2rem;"></div>
+                <p style="font-size: 1.5rem; line-height: 1.6; color: var(--text-secondary); max-width: 900px;">
+                    We are not just lawyers; we are architects of strategy. Operating from the heart of Bengaluru, we serve a global clientele that demands perfection, discretion, and results.
+                </p>
+            </div>
+        </section>
+
+        <section id="partners">
+            <span class="subtitle reveal-text">Leadership</span>
+            <h2 class="reveal-text" style="font-size: 3rem;">Managing Partners</h2>
+            
+            <div class="partners-grid">
+                <div class="partner-card reveal-text interactable">
+                    <h3>Nishan Gangadhar</h3>
+                    <span class="role">Managing Partner</span>
+                    <p>
+                        A strategist known for high-stakes corporate negotiation and regulatory foresight. Nishan advises boards on complex compliance landscapes and international expansion.
+                    </p>
+                </div>
+
+                <div class="partner-card reveal-text interactable" style="transition-delay: 0.2s;">
+                    <h3>Sushal Tiwari N</h3>
+                    <span class="role">Managing Partner</span>
+                    <p>
+                        Specializing in dispute resolution and arbitration, Sushal brings intellectual precision to litigation, protecting client interests in the most challenging jurisdictions.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="practices" style="background: var(--bg-card);">
+            <div class="reveal-text">
+                <span class="subtitle">Capabilities</span>
+                <h2 style="font-size: 3rem; margin-bottom: 4rem;">Practice Areas</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2rem;">
+                        <h4 style="font-size: 1.5rem; color: var(--white);">Corporate & Commercial</h4>
+                        <p style="color: var(--text-secondary); margin-top: 1rem;">Mergers, Acquisitions, and Private Equity.</p>
+                    </div>
+                    <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2rem;">
+                        <h4 style="font-size: 1.5rem; color: var(--white);">Dispute Resolution</h4>
+                        <p style="color: var(--text-secondary); margin-top: 1rem;">Arbitration and High-Court Litigation.</p>
+                    </div>
+                    <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2rem;">
+                        <h4 style="font-size: 1.5rem; color: var(--white);">Real Estate</h4>
+                        <p style="color: var(--text-secondary); margin-top: 1rem;">Land Acquisition and Property Law.</p>
+                    </div>
+                    <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2rem;">
+                        <h4 style="font-size: 1.5rem; color: var(--white);">Technology Law</h4>
+                        <p style="color: var(--text-secondary); margin-top: 1rem;">Data Privacy, Fintech, and IP.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="contact">
+            <div class="reveal-text">
+                <span class="subtitle">Headquarters</span>
+                <h2 style="font-size: 3rem; margin-bottom: 3rem;">House of Lords</h2>
+                
+                <div style="display: flex; flex-wrap: wrap; gap: 4rem;">
+                    <div class="address-box">
+                        <span class="address-line address-highlight">GENESIS LAW PARTNERS</span>
+                        <span class="address-line">3rd Floor, House of Lords</span>
+                        <span class="address-line">St Mark's Road</span>
+                        <span class="address-line">Srinivas Nagar, Shanthala Nagar, Ashok Nagar</span>
+                        <span class="address-line">Bengaluru, Karnataka 560001</span>
+                    </div>
+
+                    <div>
+                        <span class="address-line address-highlight" style="margin-bottom: 1rem;">Connect</span>
+                        <a href="#" class="address-line interactable" style="text-decoration: none; hover: color: var(--gold);">contact@genesislaw.com</a>
+                        <span class="address-line">+91 80 4000 5000</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 4rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; display: flex; justify-content: space-between; font-size: 0.8rem; color: #555;">
+                    <p>© 2024 Genesis Law Partners. All rights reserved.</p>
+                    <p>Designed for Excellence.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 1. Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorCircle = document.querySelector('.cursor-circle');
+        
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Dot follows instantly
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Circle follows with slight delay (handled by CSS transition usually, but let's force update)
+            cursorCircle.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Hover Effect on Interacables
+        const interactables = document.querySelectorAll('.interactable');
+        interactables.forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+        });
+
+        // 2. Scroll Reveal Logic (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-text').forEach(el => observer.observe(el));
+
+        // 3. Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if(window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // 4. Enter Site Logic
+        function enterSite() {
+            const gate = document.getElementById('gate');
+            gate.style.opacity = '0';
+            gate.style.visibility = 'hidden';
+            
+            // Trigger Hero Animations manually after entry
+            setTimeout(() => {
+                document.querySelectorAll('header .reveal-text').forEach(el => el.classList.add('active'));
+            }, 300);
+        }
+    </script>
+</body>
+</html>
